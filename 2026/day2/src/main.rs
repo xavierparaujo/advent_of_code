@@ -43,14 +43,14 @@ fn main() -> Result<()> {
     let mut count = map.get(&r).unwrap_or_else(|| &0).clone() * 6 - 5;
 
     let mut i = 1;
-    loop {
-        if *map.get(&pattern[i]).unwrap() == 0 {
-            count += 1;
-            i += 1;
-        } else {
-            break;
-        }
-    }
+    // loop {
+    //     if *map.get(&pattern[i]).unwrap() == 0 {
+    //         count += 1;
+    //         i += 1;
+    //     } else {
+    //         break;
+    //     }
+    // }
 
     for rpc in rev_pattern {
         for (k, v) in &map {
