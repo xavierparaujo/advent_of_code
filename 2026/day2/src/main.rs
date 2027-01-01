@@ -7,7 +7,7 @@ type Result<T> = std::result::Result<T, ()>;
 fn main() -> Result<()> {
     let mut map: HashMap<char, i32> = HashMap::new();
     let mut pattern = vec!['r', 'o', 'y', 'g', 'b', 'v'];
-    let file_name = "sample.txt";
+    let file_name = "input.txt";
     let file = File::open(file_name).map_err(|err| println!("ERROR: {err}"))?;
     let mut input = String::new();
     let mut reader = BufReader::new(file);
@@ -31,21 +31,32 @@ fn main() -> Result<()> {
             .or_insert(0);
     }
 
-    let mut rev_pattern = pattern.split_off(1);
+    let mut rev_pattern = pattern.clone().split_off(1);
     let r = pattern[0];
     rev_pattern.reverse();
 
     println!("{map:?}");
     println!("{r:?}");
     println!("{rev_pattern:?}");
+    println!("pattern {pattern:?}");
 
     let mut count = map.get(&r).unwrap_or_else(|| &0).clone() * 6 - 5;
 
-    for pc in rev_pattern {
+    let mut i = 1;
+    loop {
+        if *map.get(&pattern[i]).unwrap() == 0 {
+            count += 1;
+            i += 1;
+        } else {
+            break;
+        }
+    }
+
+    for rpc in rev_pattern {
         for (k, v) in &map {
-            if *k == pc {
+            if *k == rpc {
                 if *v == 0 {
-                    count += 1;
+                    continue;
                 } else {
                     count += *v * 6;
                 }
