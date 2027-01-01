@@ -2,7 +2,7 @@ use std::fs::File;
 use std::io::{BufRead, BufReader};
 
 fn main() {
-    let file_name = "input.txt";
+    let file_name = "sample.txt";
     let file = File::open(file_name);
 
     if file.is_err() {
