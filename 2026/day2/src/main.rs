@@ -1,19 +1,11 @@
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 
-fn main() {
-    let file_name = "sample.txt";
-    let file = File::open(file_name);
+type Result<T> = std::result::Result<T, ()>;
 
-    if file.is_err() {
-        println!("File {file_name} does not exist.")
-    } else {
-        let reader = BufReader::new(file.unwrap());
-
-        for result_line in reader.lines() {
-            if let Ok(line) = result_line {
-                println!("{line}");
-            }
-        }
-    }
+fn main() -> Result<()> {
+    let pattern = vec!['r', 'o', 'y', 'g', 'b', 'v'];
+    let file_name = "sample2.txt";
+    let file = File::open(file_name).map_err(|err| println!("ERROR: {err}"))?;
+    Ok(())
 }
